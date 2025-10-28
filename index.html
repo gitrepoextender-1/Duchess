@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duchess - The Royal Cat</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter font -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0F172A; /* Slate 900 */
+        }
+        /* Custom styles for the royal orange accent */
+        .royal-accent {
+            color: #FBBF24; /* Amber 400 */
+        }
+    </style>
+</head>
+<body class="min-h-screen text-white">
+
+    <!-- Header and Navigation -->
+    <header class="bg-slate-800 shadow-xl sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <h1 class="text-3xl font-extrabold tracking-tight royal-accent">DUCHESS</h1>
+            <nav class="flex space-x-4">
+                <button onclick="toggleView('home')" id="nav-home" class="py-2 px-4 rounded-lg font-medium transition duration-150 ease-in-out bg-amber-400 text-slate-900 shadow-lg hover:bg-amber-300">
+                    Home
+                </button>
+                <button onclick="toggleView('gallery')" id="nav-gallery" class="py-2 px-4 rounded-lg font-medium transition duration-150 ease-in-out hover:bg-slate-700 text-white">
+                    Gallery
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- Home View -->
+        <section id="home-view" class="space-y-12">
+            <!-- Hero Section -->
+            <div class="text-center pt-8">
+                <p class="text-xl text-slate-400">Introducing the Reigning Monarch</p>
+                <h2 class="text-6xl sm:text-7xl font-black mt-1">Duchess, Age 3</h2>
+                <div class="mt-8 mx-auto w-32 h-32 bg-slate-700 rounded-full flex items-center justify-center border-4 border-amber-400 shadow-2xl">
+                    <span class="text-5xl">👑</span>
+                </div>
+            </div>
+
+            <!-- Bio and Personality Grid -->
+            <div class="grid md:grid-cols-2 gap-8 items-start">
+                <div class="bg-slate-800 p-6 rounded-xl shadow-lg border border-slate-700">
+                    <h3 class="text-2xl font-bold mb-4 royal-accent">Biography: The Complex Majesty</h3>
+                    <p class="text-slate-300 leading-relaxed">
+                        Duchess is a 3-year-old black cat with striking orange highlights, a true tortoiseshell queen. She embodies a magnificent spectrum of feline characteristics: one moment she's the **sleepy lap cat**, demanding cuddles, and the next, she's a **confident hunter**, stalking her latest prey (usually a dust bunny or a shadow). She is simultaneously a charming **sweetheart** and a very demanding **diva**, ensuring all humans are aware of her needs—especially around mealtime.
+                    </p>
+                    <p class="text-slate-400 mt-4">
+                        <span class="royal-accent font-semibold">Favorite Activity:</span> Shredding paper straws, which she considers her most worthy adversaries.
+                    </p>
+                </div>
+
+                <!-- Featured Photos (3x grid for mobile, 1x column for large) -->
+                <div class="grid grid-cols-1 gap-6">
+                    <!-- Featured Photo 1 -->
+                    <div class="bg-slate-800 rounded-xl overflow-hidden shadow-xl group">
+                        <!-- Placeholder Image: Use a generic grey box since we don't have actual images -->
+                        <div class="h-64 bg-slate-700 flex items-center justify-center text-slate-400">
+                            <span class="text-xl">PHOTO 1</span>
+                        </div>
+                        <div class="p-4">
+                            <p class="text-sm font-semibold royal-accent">Featured Moment</p>
+                            <p class="text-lg">"The Nap Queen, recharging for her next hunt."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Favorite Things Section -->
+            <div class="bg-slate-900 p-6 rounded-xl shadow-2xl border-t-4 border-amber-400">
+                <h3 class="text-3xl font-bold text-center royal-accent mb-6">Duchess's Favorite Things</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+                    <div class="p-4 bg-slate-800 rounded-lg">
+                        <span class="text-4xl block mb-2">🥤</span>
+                        <p class="font-medium">Paper Straws (the best toy)</p>
+                    </div>
+                    <div class="p-4 bg-slate-800 rounded-lg">
+                        <span class="text-4xl block mb-2">🛌</span>
+                        <p class="font-medium">Warm Laps & Sunbeams</p>
+                    </div>
+                    <div class="p-4 bg-slate-800 rounded-lg">
+                        <span class="text-4xl block mb-2">🍗</span>
+                        <p class="font-medium">5 PM Treat Service (on time!)</p>
+                    </div>
+                    <div class="p-4 bg-slate-800 rounded-lg">
+                        <span class="text-4xl block mb-2">🔭</span>
+                        <p class="font-medium">Window Perching & Supervising</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery View (Hidden by default) -->
+        <section id="gallery-view" class="hidden pt-8">
+            <h2 class="text-4xl font-bold mb-6 royal-accent">The Royal Portfolio: All Photos</h2>
+            <p class="text-slate-400 mb-8">A comprehensive look at Duchess in all her many moods and roles.</p>
+
+            <!-- Photo Grid - Responsive -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+
+                <!-- Placeholder Photo Loop (10 images total) -->
+                <div class="group relative rounded-lg overflow-hidden shadow-lg transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+                    <div class="w-full h-48 bg-slate-700 flex items-center justify-center text-slate-400">
+                        <span class="text-lg">PHOTO A1</span>
+                    </div>
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-end opacity-0 group-hover:opacity-100 transition duration-300 p-2">
+                        <p class="text-xs text-white">"A demanding diva awaiting her 5 PM treat service."</p>
+                    </div>
+                </div>
+
+                <div class="group relative rounded-lg overflow-hidden shadow-lg transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+                    <div class="w-full h-48 bg-slate-700 flex items-center justify-center text-slate-400">
+                        <span class="text-lg">PHOTO A2</span>
+                    </div>
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-end opacity-0 group-hover:opacity-100 transition duration-300 p-2">
+                        <p class="text-xs text-white">"Sweet moments after a long day of supervising."</p>
+                    </div>
+                </div>
+
+                <div class="group relative rounded-lg overflow-hidden shadow-lg transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+                    <div class="w-full h-48 bg-slate-700 flex items-center justify-center text-slate-400">
+                        <span class="text-lg">PHOTO A3</span>
+                    </div>
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-end opacity-0 group-hover:opacity-100 transition duration-300 p-2">
+                        <p class="text-xs text-white">"The Nap Queen, recharging for her next hunt."</p>
+                    </div>
+                </div>
+
+                <!-- More generic placeholders -->
+                <div class="group relative rounded-lg overflow-hidden shadow-lg transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+                    <div class="w-full h-48 bg-slate-700 flex items-center justify-center text-slate-400">
+                        <span class="text-lg">PHOTO A4</span>
+                    </div>
+                </div>
+                <div class="group relative rounded-lg overflow-hidden shadow-lg transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+                    <div class="w-full h-48 bg-slate-700 flex items-center justify-center text-slate-400">
+                        <span class="text-lg">PHOTO A5</span>
+                    </div>
+                </div>
+                <div class="group relative rounded-lg overflow-hidden shadow-lg transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+                    <div class="w-full h-48 bg-slate-700 flex items-center justify-center text-slate-400">
+                        <span class="text-lg">PHOTO A6</span>
+                    </div>
+                </div>
+                <div class="group relative rounded-lg overflow-hidden shadow-lg transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+                    <div class="w-full h-48 bg-slate-700 flex items-center justify-center text-slate-400">
+                        <span class="text-lg">PHOTO A7</span>
+                    </div>
+                </div>
+                <div class="group relative rounded-lg overflow-hidden shadow-lg transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+                    <div class="w-full h-48 bg-slate-700 flex items-center justify-center text-slate-400">
+                        <span class="text-lg">PHOTO A8</span>
+                    </div>
+                </div>
+                <div class="group relative rounded-lg overflow-hidden shadow-lg transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+                    <div class="w-full h-48 bg-slate-700 flex items-center justify-center text-slate-400">
+                        <span class="text-lg">PHOTO A9</span>
+                    </div>
+                </div>
+                <div class="group relative rounded-lg overflow-hidden shadow-lg transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+                    <div class="w-full h-48 bg-slate-700 flex items-center justify-center text-slate-400">
+                        <span class="text-lg">PHOTO A10</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-12 py-4 text-center text-slate-500 text-sm border-t border-slate-800">
+        <p>&copy; 2025 Duchess's Domain. All rights reserved.</p>
+    </footer>
+
+
+    <!-- JavaScript for View Toggling and Firebase Setup -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Global variables provided by the environment
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        let db, auth;
+        let userId = null;
+
+        // Function to initialize Firebase and authenticate the user
+        async function initializeFirebase() {
+            try {
+                // Set Firestore log level for debugging
+                setLogLevel('debug');
+
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                // Sign in using the provided custom token or anonymously
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                // Listen for authentication state changes
+                onAuthStateChanged(auth, (user) => {
+                    if (user) {
+                        userId = user.uid;
+                        console.log("User authenticated. ID:", userId);
+                    } else {
+                        // Use a random ID if anonymous sign-in failed (fallback)
+                        userId = crypto.randomUUID();
+                        console.log("User signed out or anonymous. Fallback ID:", userId);
+                    }
+                });
+
+            } catch (error) {
+                console.error("Firebase initialization or authentication failed:", error);
+            }
+        }
+
+        // --- Client-Side Routing/View Toggling Logic ---
+
+        const homeView = document.getElementById('home-view');
+        const galleryView = document.getElementById('gallery-view');
+        const navHome = document.getElementById('nav-home');
+        const navGallery = document.getElementById('nav-gallery');
+
+        // Function to switch between the Home and Gallery pages
+        window.toggleView = function(view) {
+            if (view === 'home') {
+                homeView.classList.remove('hidden');
+                galleryView.classList.add('hidden');
+                // Update active button styling
+                navHome.classList.remove('hover:bg-slate-700', 'text-white');
+                navHome.classList.add('bg-amber-400', 'text-slate-900', 'shadow-lg', 'hover:bg-amber-300');
+                navGallery.classList.remove('bg-amber-400', 'text-slate-900', 'shadow-lg', 'hover:bg-amber-300');
+                navGallery.classList.add('hover:bg-slate-700', 'text-white');
+            } else if (view === 'gallery') {
+                homeView.classList.add('hidden');
+                galleryView.classList.remove('hidden');
+                // Update active button styling
+                navGallery.classList.remove('hover:bg-slate-700', 'text-white');
+                navGallery.classList.add('bg-amber-400', 'text-slate-900', 'shadow-lg', 'hover:bg-amber-300');
+                navHome.classList.remove('bg-amber-400', 'text-slate-900', 'shadow-lg', 'hover:bg-amber-300');
+                navHome.classList.add('hover:bg-slate-700', 'text-white');
+            }
+        }
+
+        // Initialize Firebase on load
+        window.addEventListener('load', initializeFirebase);
+    </script>
+
+</body>
+</html>
+
